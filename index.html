@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OSCAR Electronic • Toko Elektronik Keren</title>
+  <meta name="description" content="OSCAR Electronic – Toko elektronik modern: HP, Laptop, TV, Aksesoris. Harga mantul, garansi resmi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --muted: #99a2c2;
+      --surface: rgba(255,255,255,.08);
+      --card: rgba(255,255,255,.06);
+      --primary: #7c5cff;
+      --accent: #23d5ab;
+      --warning: #ffb703;
+      --text: #eaf0ff;
+      --shadow: 0 20px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+      color:var(--text); background: radial-gradient(1200px 600px at 10% -10%, #1a1f3a, transparent), 
+                          radial-gradient(1000px 500px at 100% 0%, #0e172a, transparent),
+                          linear-gradient(180deg, #0b1020 0%, #0b1020 100%);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+
+    /* NAV */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter: blur(12px); background:linear-gradient(180deg, rgba(10,15,30,.85), rgba(10,15,30,.55)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{max-width:1200px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{width:40px; height:40px; border-radius:12px; background: conic-gradient(from 180deg, var(--primary), var(--accent), #48a2ff, var(--primary)); box-shadow:0 10px 30px rgba(124,92,255,.35)}
+    .brand h1{font-size:20px; letter-spacing:.3px; margin:0}
+    .nav a.btn{padding:10px 14px; border-radius:999px; background:var(--surface); border:1px solid rgba(255,255,255,.08); font-weight:600; transition:.2s transform}
+    .nav a.btn:hover{transform:translateY(-2px)}
+
+    /* HERO */
+    .hero{position:relative; overflow:hidden}
+    .hero-inner{max-width:1200px; margin:0 auto; padding:64px 20px 40px; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+    .hero h2{font-size:42px; line-height:1.1; margin:0 0 14px}
+    .hero p{color:var(--muted); margin:0 0 22px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{position:relative; padding:14px 18px; border-radius:14px; border:none; background:linear-gradient(135deg, var(--primary), #5ac8ff); color:white; font-weight:700; cursor:pointer; box-shadow:var(--shadow); overflow:hidden}
+    .btn.secondary{background:transparent; border:1px solid rgba(255,255,255,.15)}
+    .btn:active{transform:translateY(1px)}
+    /* Ripple */
+    .btn .ripple{position:absolute; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; animation:ripple .6s ease-out forwards; background:rgba(255,255,255,.5)}
+    @keyframes ripple{from{width:0;height:0;opacity:.6} to{width:500px;height:500px;opacity:0}}
+
+    /* Floating shapes */
+    .blob{position:absolute; filter:blur(40px); opacity:.6; animation:float 10s ease-in-out infinite alternate}
+    .blob.a{top:-80px; left:-60px; width:280px; height:280px; background:radial-gradient(circle at 30% 30%, #7c5cff, transparent 60%)}
+    .blob.b{bottom:-100px; right:-40px; width:360px; height:360px; background:radial-gradient(circle at 40% 40%, #23d5ab, transparent 60%); animation-duration:12s}
+    @keyframes float{to{transform:translate(20px,10px)}}
+
+    /* BADGES */
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+    .badge{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); font-size:12px}
+
+    /* SECTIONS */
+    section{max-width:1200px; margin:0 auto; padding:26px 20px 10px}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin:20px 0 12px}
+    .section-title h3{margin:0; font-size:22px}
+    .filters{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{padding:8px 12px; border:1px solid rgba(255,255,255,.12); background:var(--surface); border-radius:999px; cursor:pointer; font-size:13px}
+    .chip.active{background:linear-gradient(135deg, rgba(124,92,255,.25), rgba(35,213,171,.25));}
+
+    /* PRODUCT GRID */
+    .grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+    @media (max-width:1000px){.hero-inner{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+    .card{position:relative; background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .18s ease, border-color .2s}
+    .card:hover{transform:translateY(-6px); border-color:rgba(124,92,255,.35)}
+    .card-media{aspect-ratio:16/10; display:grid; place-items:center; background:radial-gradient( circle at 30% 30%, rgba(92,225,230,.15), transparent 60%)}
+    .card svg{width:120px; height:120px; opacity:.95; filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+    .card-body{padding:14px}
+    .title{font-weight:700; margin:0 0 6px}
+    .price-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+    .price{font-weight:700}
+    .cart-btn{margin-top:12px; width:100%}
+
+    /* Like toggle (CSS only) */
+    .like{position:absolute; top:10px; right:10px}
+    .like input{display:none}
+    .heart{width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); cursor:pointer; transition:.2s}
+    .heart svg{width:18px; height:18px; fill:transparent; stroke:#fff; transition:transform .25s ease, fill .25s ease}
+    .like input:checked + label .heart{background:rgba(255,75,109,.18); border-color:rgba(255,75,109,.4)}
+    .like input:checked + label .heart svg{fill:#ff4b6d; transform:scale(1.15)}
+
+    /* Floating Cart */
+    .fab{position:fixed; bottom:20px; right:20px; z-index:60}
+    .fab button{width:60px; height:60px; border-radius:50%; border:none; background:linear-gradient(135deg, var(--primary), #48a2ff); color:white; box-shadow:var(--shadow); cursor:pointer}
+    .fab .count{position:absolute; top:-6px; right:-6px; min-width:22px; height:22px; padding:0 6px; border-radius:999px; display:grid; place-items:center; font-size:12px; background:var(--warning); color:#171717; font-weight:800; border:2px solid #0b1020}
+
+    /* Reveal on scroll */
+    .reveal{transform:translateY(14px); opacity:0; transition:transform .5s ease, opacity .5s}
+    .reveal.show{transform:none; opacity:1}
+
+    /* Footer */
+    footer{max-width:1200px; margin:40px auto 60px; padding:0 20px; color:var(--muted)}
+    footer .row{display:grid; grid-template-columns:2fr 1fr 1fr; gap:20px}
+    footer a{color:var(--text)}
+    @media (max-width:900px){footer .row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>OSCAR <span style="font-weight:300; opacity:.9">Electronic</span></h1>
+      </div>
+      <div style="display:flex; gap:8px">
+        <a href="#produk" class="btn secondary" role="button">Produk</a>
+        <a href="#promo" class="btn secondary" role="button">Promo</a>
+        <a href="#kontak" class="btn" role="button">Belanja Sekarang</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+    <div class="hero-inner">
+      <div>
+        <h2 class="reveal">Elektronik Keren, Harga Aman, <span style="background:linear-gradient(90deg,#7c5cff,#23d5ab); -webkit-background-clip:text; background-clip:text; color:transparent">OSCAR Electronic</span>.</h2>
+        <p class="reveal" style="transition-delay:.08s">OSCAR Electronic toko elektronik terpercaya yang menyediakan berbagai perlengkapan listrik dan kebutuhan rumah tangga modern.</p>
+        <div class="badges reveal" style="transition-delay:.12s">
+          <span class="badge">Terpercaya</span>
+          <span class="badge">Unggulan</span>
+          <span class="badge">Harga Murah</span>
+        </div>
+        <div class="cta reveal" style="margin-top:18px; transition-delay:.16s">
+          <button class="btn" data-ripple id="lihat-produk">Lihat Produk Unggulan</button>
+          <a class="btn secondary" href="#kontak">Tanya Admin</a>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <!-- Showcase phone/laptop SVG collage -->
+        <div style="position:relative; aspect-ratio:1.1/1; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:24px; overflow:hidden; box-shadow:var(--shadow); display:grid; place-items:center">
+          <svg width="90%" viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi elektronik">
+            <!-- Laptop -->
+            <rect x="70" y="110" rx="16" ry="16" width="340" height="220" fill="#0f1530" stroke="#6f7cff" stroke-opacity=".45"/>
+            <rect x="90" y="130" rx="10" ry="10" width="300" height="160" fill="#111a3e"/>
+            <rect x="50" y="330" rx="10" ry="10" width="380" height="26" fill="#171c36" stroke="#6f7cff" stroke-opacity=".3"/>
+            <!-- Phone -->
+            <rect x="410" y="90" rx="28" ry="28" width="120" height="240" fill="#101733" stroke="#23d5ab" stroke-opacity=".45"/>
+            <rect x="424" y="114" rx="16" ry="16" width="92" height="192" fill="#0f1530"/>
+            <circle cx="470" cy="102" r="4" fill="#2c3259"/>
+            <!-- TV -->
+            <rect x="210" y="40" rx="12" ry="12" width="340" height="90" fill="#0e1632" stroke="#48a2ff" stroke-opacity=".4"/>
+            <rect x="230" y="54" rx="8" ry="8" width="300" height="62" fill="#0b122b"/>
+            <rect x="360" y="136" rx="4" ry="4" width="40" height="10" fill="#1a2044"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUK UNGGULAN -->
+  <section id="produk">
+    <div class="section-title">
+      <h3>Produk Unggulan</h3>
+      
+    </div>
+    <div class="grid" id="grid">
+      <!-- CARD TEMPLATE x6 -->
+      <article class="card reveal" data-cat="hp">
+        <div class="like">
+          <input id="like1" type="checkbox" />
+          <label for="like1"><span class="heart" aria-label="Suka"> 
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </span></label>
+        </div>
+        <div class="card-media">
+          <!-- phone icon -->
+          <div class="card-media">
+  <img src="kipas.jpg" alt="kipas" style="width:100px; height:100px; object-fit:contain;">
+</div>
+
+        </div>
+        <div class="card-body">
+          <h4 class="title">kipas</h4>
+          <div class="price-row"><span class="price">Rp 99.000</span><span style="color:#7dd3fc">Stok Terbatas</span></div>
+          <button class="btn cart-btn" data-add>Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="laptop">
+        <div class="like"><input id="like2" type="checkbox" /><label for="like2"><span class="heart"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label></div>
+        <div class="card-media">
+          <!-- laptop icon -->
+          <div class="card-media">
+  <img src="lampu-kelapkelip.jpg" alt="kipas" style="width:100px; height:100px; object-fit:contain;">
+</div>
+
+        </div>
+        <div class="card-body">
+          <h4 class="title">Lampu Kelap Kelip</h4>
+          <div class="price-row"><span class="price">Rp 20.000</span><span style="color:#86efac">Baru</span></div>
+          <button class="btn cart-btn" data-add>Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="tv">
+        <div class="like"><input id="like3" type="checkbox" /><label for="like3"><span class="heart"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label></div>
+        <div class="card-media">
+          <!-- tv icon -->
+          <div class="card-media">
+  <img src="lampu.jpg" alt="kipas" style="width:100px; height:100px; object-fit:contain;">
+</div>
+
+        </div>
+        <div class="card-body">
+          <h4 class="title">Lampu</h4>
+          <div class="price-row"><span class="price">Rp 19.000</span><span style="color:#fcd34d">Gratis Bracket</span></div>
+          <button class="btn cart-btn" data-add>Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="aksesoris">
+        <div class="like"><input id="like4" type="checkbox" /><label for="like4"><span class="heart"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label></div>
+        <div class="card-media">
+          <!-- earbuds icon -->
+          <div class="card-media">
+  <img src="speaker.png" alt="kipas" style="width:100px; height:100px; object-fit:contain;">
+</div>
+
+        </div>
+        <div class="card-body">
+          <h4 class="title">Speaker</h4>
+          <div class="price-row"><span class="price">Rp 29.000</span><span style="color:#7dd3fc">Best Seller</span></div>
+          <button class="btn cart-btn" data-add>Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="hp">
+        <div class="like"><input id="like5" type="checkbox" /><label for="like5"><span class="heart"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label></div>
+        <div class="card-media">
+          <img src="stopkontak.jpg" alt="kipas" style="width:100px; height:100px; object-fit:contain;">
+
+        </div>
+        <div class="card-body">
+          <h4 class="title">Stop Kontak</h4>
+          <div class="price-row"><span class="price">Rp 49.000</span><span style="color:#86efac">Hemat</span></div>
+          <button class="btn cart-btn" data-add>Tambah ke Keranjang</button>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="laptop">
+        <div class="like"><input id="like6" type="checkbox" /><label for="like6"><span class="heart"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label></div>
+        <div class="card-media">
+          <img src="terminal.jpeg" alt="kipas" style="width:100px; height:100px; object-fit:contain;">
+
+        </div>
+        <div class="card-body">
+          <h4 class="title">Terminal</h4>
+          <div class="price-row"><span class="price">Rp 19.000</span><span style="color:#fca5a5">Promo Bundling</span></div>
+          <button class="btn cart-btn" data-add>Tambah ke Keranjang</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section id="promo">
+    <div class="section-title"><h3>Promo Spesial Minggu Ini</h3></div>
+    <div class="grid">
+      <article class="card reveal" style="grid-column: span 2">
+        <div class="card-body">
+          <h4 class="title" style="margin-bottom:4px">🔥 Promo Elektronik Ringan Bulan Ini</h4>
+          <p style="color:var(--muted); margin-top:0">Saatnya upgrade perlengkapan rumah Anda! Pilih berbagai produk praktis seperti kabel, stop kontak, dan kipas dengan harga spesial.</p>
+          <button class="btn" data-ripple>Cek Promo</button>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-body">
+          <h4 class="title" style="margin-bottom:4px">💡 Spesial Perlengkapan Rumah Tangga</h4>
+          <p style="color:var(--muted); margin-top:0">Lengkapi kebutuhan listrik rumah Anda dengan produk terbaik. Dapatkan stop kontak, kabel, dan kipas pilihan dengan promo terbatas!</p>
+          <button class="btn" data-ripple>Ambil Diskon</button>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-body">
+          <h4 class="title" style="margin-bottom:4px">🔌 Promo Hemat Elektronik Harian</h4>
+          <p style="color:var(--muted); margin-top:0">Nikmati penawaran spesial untuk perlengkapan rumah tangga! Mulai dari kabel, stop kontak, hingga kipas angin dengan harga hemat dan kualitas terpercaya.</p>
+          <button class="btn" data-ripple>Belanja Sekarang</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontak">
+    <div class="section-title"><h3>Hubungi OSCAR Electronic</h3></div>
+    <div class="grid" style="grid-template-columns:1.2fr .8fr">
+      <article class="card reveal">
+        <div class="card-body">
+          <h4 class="title">Tanya Stok & Order</h4>
+          <p style="color:var(--muted); margin-top:0">Balasan cepat via WhatsApp:</p>
+          <a class="btn" href="https://wa.me/6287746050929" target="_blank" rel="noopener" data-ripple>Buka WhatsApp</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-body">
+          <h4 class="title">Alamat Toko</h4>
+          <p style="color:var(--muted); margin-top:0">Jl. Ciwaringin, Cirebon</p>
+          <button class="btn secondary" data-ripple>Buka Maps</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <div>
+        <h4 style="margin:0 0 8px">OSCAR Electronic</h4>
+        <p style="margin:0; color:var(--muted)">Elektronik original, harga bersahabat. © <span id="year"></span></p>
+      </div>
+      <div>
+        <strong>Kategori</strong>
+        <ul>
+          <li><a href="#produk">Kabel</a></li>
+          <li><a href="#produk">Stop Kontak</a></li>
+          <li><a href="#produk">Lampu</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Bantuan</strong>
+        <ul>
+          <li><a href="#kontak">Kontak</a></li>
+          <li><a href="#promo">Promo</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART -->
+  <div class="fab" aria-live="polite">
+    <div class="count" id="count">0</div>
+    <button id="cartBtn" title="Keranjang">
+      <!-- cart icon -->
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 12.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    // Tahun footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); })
+    }, { threshold:.14 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll to produk
+    document.getElementById('lihat-produk').addEventListener('click', () => {
+      document.getElementById('produk').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Filter chips
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card[data-cat]');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.getAttribute('data-filter');
+      cards.forEach(card => {
+        const ok = f === 'all' || card.dataset.cat === f;
+        card.style.display = ok ? '' : 'none';
+      });
+    }));
+
+    // Cart counter + ripple
+    let count = 0; const countEl = document.getElementById('count');
+    function addRipple(e){
+      const btn = e.currentTarget; const r = document.createElement('span');
+      r.className = 'ripple'; const rect = btn.getBoundingClientRect();
+      r.style.left = (e.clientX - rect.left) + 'px'; r.style.top = (e.clientY - rect.top) + 'px';
+      btn.appendChild(r); setTimeout(()=> r.remove(), 600);
+    }
+    document.querySelectorAll('[data-ripple], .cart-btn').forEach(btn => {
+      btn.addEventListener('click', addRipple);
+    });
+    document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => {
+      count++; countEl.textContent = count;
+      countEl.animate([{ transform:'scale(1)' }, { transform:'scale(1.25)' }, { transform:'scale(1)'}], {duration:300, easing:'ease-out'});
+    }));
+
+    // Accessibility: keyboard support untuk chip
+    chips.forEach(chip => chip.setAttribute('tabindex','0'));
+    chips.forEach(chip => chip.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' ') { e.preventDefault(); chip.click(); }}));
+  </script>
+</body>
+</html>
